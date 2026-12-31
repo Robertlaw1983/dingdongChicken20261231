@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>叮咚鸡桌宠 · 下载与安装指南</title>
+<style>
+  :root{
+    --teal:#0f766e; --teal-d:#115e59; --amber:#92400e; --amber-bg:#fffbeb; --amber-bd:#fde68a;
+    --ink:#1f2937; --ink-2:#475569; --ink-3:#64748b;
+    --bg:#f8fafc; --card:#ffffff; --line:#e2e8f0;
+    --code-bg:#0f172a; --code-ink:#e2e8f0;
+    --danger:#b91c1c; --danger-bg:#fef2f2; --danger-bd:#fecaca;
+    --ok:#047857; --ok-bg:#ecfdf5; --ok-bd:#a7f3d0;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+    line-height:1.75; font-size:15px;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding:32px 20px 80px}
+  header.hero{
+    background:linear-gradient(135deg,#fff7ed,#fef3c7); border:1px solid var(--amber-bd);
+    border-radius:16px; padding:28px 28px 22px; margin-bottom:24px;
+  }
+  .hero h1{margin:0 0 6px; font-size:27px; color:var(--amber); letter-spacing:.5px}
+  .hero .sub{margin:0 0 16px; color:#a16207; font-size:14px}
+  .meta{display:flex; flex-wrap:wrap; gap:8px}
+  .tag{
+    background:#fff; border:1px solid var(--amber-bd); border-radius:999px;
+    padding:3px 12px; font-size:12px; color:var(--amber); font-weight:600;
+  }
+  nav.toc{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:14px 18px; margin-bottom:26px; font-size:13.5px;
+  }
+  nav.toc b{color:var(--ink-2); font-size:12px; letter-spacing:1px}
+  nav.toc ol{margin:8px 0 0; padding-left:20px; columns:2; column-gap:28px}
+  nav.toc a{color:var(--teal); text-decoration:none}
+  nav.toc a:hover{text-decoration:underline}
+  section{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:24px 26px; margin-bottom:22px;
+  }
+  h2{
+    margin:0 0 16px; font-size:19px; color:var(--teal-d);
+    padding-bottom:10px; border-bottom:2px solid #ccfbf1;
+  }
+  h2 .n{
+    display:inline-block; min-width:26px; height:26px; line-height:26px; text-align:center;
+    background:var(--teal); color:#fff; border-radius:7px; font-size:13px; margin-right:9px;
+    vertical-align:2px;
+  }
+  h3{margin:22px 0 8px; font-size:15.5px; color:var(--ink)}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0; padding-left:22px}
+  li{margin:5px 0}
+  code{
+    background:#f1f5f9; border:1px solid var(--line); border-radius:4px;
+    padding:1px 5px; font-family:ui-monospace,"Cascadia Mono",Consolas,monospace; font-size:13px;
+    color:#0f172a; word-break:break-all;
+  }
+  pre{
+    background:var(--code-bg); color:var(--code-ink); border-radius:10px;
+    padding:14px 16px; overflow-x:auto; margin:12px 0; position:relative;
+    font-size:13px; line-height:1.6;
+  }
+  pre code{background:none; border:0; padding:0; color:inherit; font-size:13px; word-break:normal}
+  .copy{
+    position:absolute; top:8px; right:8px; background:#334155; color:#cbd5e1;
+    border:0; border-radius:6px; padding:3px 10px; font-size:11.5px; cursor:pointer;
+  }
+  .copy:hover{background:#475569; color:#fff}
+  .box{border-radius:10px; padding:14px 16px; margin:14px 0; border:1px solid; font-size:14px}
+  .box .t{font-weight:700; display:block; margin-bottom:5px}
+  .danger{background:var(--danger-bg); border-color:var(--danger-bd); color:#7f1d1d}
+  .danger .t{color:var(--danger)}
+  .warn{background:var(--amber-bg); border-color:var(--amber-bd); color:#78350f}
+  .warn .t{color:var(--amber)}
+  .ok{background:var(--ok-bg); border-color:var(--ok-bd); color:#064e3b}
+  .ok .t{color:var(--ok)}
+  .info{background:#eff6ff; border-color:#bfdbfe; color:#1e3a8a}
+  .info .t{color:#1d4ed8}
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px}
+  th,td{border:1px solid var(--line); padding:8px 11px; text-align:left; vertical-align:top}
+  th{background:#f8fafc; color:var(--ink-2); font-weight:700; white-space:nowrap}
+  td code{font-size:12.5px}
+  .steps{counter-reset:s; list-style:none; padding-left:0}
+  .steps>li{
+    counter-increment:s; position:relative; padding-left:36px; margin:14px 0;
+  }
+  .steps>li::before{
+    content:counter(s); position:absolute; left:0; top:1px;
+    width:24px; height:24px; line-height:24px; text-align:center;
+    background:#ccfbf1; color:var(--teal-d); border-radius:50%; font-weight:700; font-size:12.5px;
+  }
+  .dl-grid{display:grid; grid-template-columns:1fr; gap:14px}
+  .dl{border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:#fcfdfe}
+  .dl h3{margin:0 0 4px; font-size:15px; color:var(--teal-d)}
+  .dl .when{font-size:12.5px; color:var(--ink-3); margin:0 0 10px}
+  .btn{
+    display:inline-block; background:var(--teal); color:#fff !important; text-decoration:none;
+    padding:8px 18px; border-radius:8px; font-size:13.5px; font-weight:600; margin:6px 8px 6px 0;
+  }
+  .btn:hover{background:var(--teal-d)}
+  .btn.ghost{background:#fff; color:var(--teal) !important; border:1px solid #99f6e4}
+  .btn.ghost:hover{background:#f0fdfa}
+  a{color:var(--teal)}
+  footer{
+    text-align:center; color:var(--ink-3); font-size:12.5px; margin-top:28px; line-height:1.9;
+  }
+  .kbd{
+    background:#fff; border:1px solid #cbd5e1; border-bottom-width:2px; border-radius:4px;
+    padding:1px 6px; font-size:12px; font-family:ui-monospace,Consolas,monospace;
+  }
+  @media (max-width:640px){
+    nav.toc ol{columns:1}
+    .wrap{padding:18px 12px 60px}
+    section{padding:18px 16px}
+    header.hero{padding:20px 18px}
+    .hero h1{font-size:22px}
+  }
+  @media print{
+    body{background:#fff}
+    section,nav.toc,header.hero{border:1px solid #ccc; break-inside:avoid}
+    .copy,.btn{display:none}
+    pre{background:#f4f4f4; color:#111; border:1px solid #ccc}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>叮咚鸡桌宠 · 下载与安装指南</h1>
+  <p class="sub">独立 Electron 桌面桌宠：对话、朗读变声、日程提醒、形象导入 —— 面向 WorkBuddy 适配，也可脱离 WorkBuddy 独立运行</p>
+  <div class="meta">
+    <span class="tag">GPL-3.0</span>
+    <span class="tag">Windows 10/11</span>
+    <span class="tag">122 个文件 / 12.5 MB</span>
+    <span class="tag">代码 8882 行</span>
+    <span class="tag">Electron 33</span>
+    <span class="tag">2026-12-31</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <b>目录</b>
+  <ol>
+    <li><a href="#repo">仓库地址</a></li>
+    <li><a href="#dl">三种下载方式</a></li>
+    <li><a href="#unzip">打开 / 解压 zip</a></li>
+    <li><a href="#run">安装与启动</a></li>
+    <li><a href="#deps">环境依赖</a></li>
+    <li><a href="#pitfall">必读：三个致命坑</a></li>
+    <li><a href="#limits">局限性</a></li>
+    <li><a href="#dev">开发过程</a></li>
+    <li><a href="#mac">用 WorkBuddy 开发 Mac 版</a></li>
+    <li><a href="#license">协议与版权</a></li>
+  </ol>
+</nav>
+
+<section id="repo">
+  <h2><span class="n">1</span>仓库地址</h2>
+  <table>
+    <tr><th>项目主页</th><td><a href="https://github.com/Robertlaw1983/dingdongChicken20261231">https://github.com/Robertlaw1983/dingdongChicken20261231</a></td></tr>
+    <tr><th>仓库名</th><td><code>dingdongChicken20261231</code>（公开，无需登录即可下载）</td></tr>
+    <tr><th>默认分支</th><td><code>main</code></td></tr>
+    <tr><th>整包 ZIP</th><td><a href="https://github.com/Robertlaw1983/dingdongChicken20261231/archive/refs/heads/main.zip">archive/refs/heads/main.zip</a></td></tr>
+    <tr><th>克隆地址</th><td><code>https://github.com/Robertlaw1983/dingdongChicken20261231.git</code></td></tr>
+    <tr><th>开源协议</th><td>GPL-3.0（代码）；美术与音频素材为第三方非商用授权，详见<a href="#license">第 10 节</a></td></tr>
+  </table>
+  <div class="box info">
+    <span class="t">包里有什么、没有什么</span>
+    含：<code>out/</code>（可直接运行的构建产物）、<code>data/</code>（立绘 + 四套音色 + TTS 变声链）、<code>build/</code>（图标）、<code>scripts/</code>（工具）、<code>src/</code>（早期骨架，<b>非当前有效代码</b>）。<br>
+    不含：<code>node_modules/</code>（体积大，需你自己 <code>npm install</code>）、对话记录（存于本机 <code>%APPDATA%\hy-pet</code>）、单文件 exe、任何 API 密钥。
+  </div>
+</section>
+
+<section id="dl">
+  <h2><span class="n">2</span>三种下载方式</h2>
+  <p>三种方式拿到的内容完全一样，按你顺手的选。<b>不想碰命令行就选方式二的第一颗按钮。</b></p>
+
+  <div class="dl-grid">
+
+    <div class="dl">
+      <h3>方式二 A：浏览器点按钮下载 ZIP（最简单，推荐新手）</h3>
+      <p class="when">适合：只想拿到文件跑起来，不打算改代码、不装 git。</p>
+      <ol class="steps">
+        <li>用任意浏览器（Edge / Chrome / Firefox）打开
+          <a href="https://github.com/Robertlaw1983/dingdongChicken20261231">项目主页</a>。</li>
+        <li>点右上偏中的绿色按钮 <span class="kbd">Code</span>，在下拉里点
+          <span class="kbd">Download ZIP</span>。</li>
+        <li>或直接点这个链接，浏览器会立刻开始下载（约 10 MB）：
+          <div style="margin-top:8px">
+            <a class="btn" href="https://github.com/Robertlaw1983/dingdongChicken20261231/archive/refs/heads/main.zip">下载 main.zip</a>
+          </div>
+        </li>
+        <li>下载完成后按<a href="#unzip">第 3 节</a>解压，再看<a href="#run">第 4 节</a>安装。</li>
+      </ol>
+      <div class="box warn">
+        <span class="t">下载被拦或速度极慢？</span>
+        国内直连 GitHub 偶尔不稳。可把 ZIP 链接贴进迅雷 / IDM 等下载工具，或使用镜像加速前缀（形如 <code>https://gh-proxy.com/</code> 拼在原链接前）。若仍失败，改用下面的方式一让 Agent 帮你取。
+      </div>
+    </div>
+
+    <div class="dl">
+      <h3>方式二 B：Web + 浏览器在线查看 / 只取单个文件</h3>
+      <p class="when">适合：只想看代码或文档、或只需要其中某一两个文件，不想下载整包。</p>
+      <p>在浏览器里可以逐层点进目录直接阅读源码，无需下载。若只要单个文件，把地址栏里的
+        <code>github.com</code> 换成 <code>raw.githubusercontent.com</code>、并去掉 <code>/blob</code>，即得纯文本直链。例如：</p>
+      <pre><button class="copy">复制</button><code>README      https://raw.githubusercontent.com/Robertlaw1983/dingdongChicken20261231/main/README.md
+开源协议    https://raw.githubusercontent.com/Robertlaw1983/dingdongChicken20261231/main/LICENSE
+路线图      https://raw.githubusercontent.com/Robertlaw1983/dingdongChicken20261231/main/ROADMAP.md</code></pre>
+      <p>也可以点仓库页右上 <span class="kbd">Code</span> → <span class="kbd">Codespaces</span> 或 <span class="kbd">github.dev</span>（按 <span class="kbd">.</span> 键）在浏览器里获得一个类 VS Code 的在线编辑器，纯网页浏览全部文件。</p>
+    </div>
+
+    <div class="dl">
+      <h3>方式二 C：git clone（要改代码 / 要跟进更新就选这个）</h3>
+      <p class="when">适合：打算二次开发，或以后想 <code>git pull</code> 拉更新。</p>
+      <pre><button class="copy">复制</button><code>git clone https://github.com/Robertlaw1983/dingdongChicken20261231.git
+cd dingdongChicken20261231</code></pre>
+      <p>公开仓库，<b>clone 不需要登录、不需要令牌</b>。只有你要往自己账号推送时才需要凭据。</p>
+      <div class="box info">
+        <span class="t">用 GitHub Desktop（图形界面，不用敲命令）</span>
+        装好 <a href="https://desktop.github.com/">GitHub Desktop</a> → <span class="kbd">File</span> → <span class="kbd">Clone repository</span> → URL 栏粘贴上面的 clone 地址 → <span class="kbd">Clone</span>。之后拉更新只需点 <span class="kbd">Pull origin</span>。
+      </div>
+    </div>
+
+    <div class="dl">
+      <h3>方式一：让 AI Agent 帮你下载并装好</h3>
+      <p class="when">适合：不想自己解压、装依赖、排查报错。把下面整段话复制给 Agent 即可。</p>
+      <p>在 WorkBuddy（或任意能执行命令的 AI 助手）里新建对话，把这段贴进去：</p>
+      <pre><button class="copy">复制</button><code>请帮我把这个开源桌宠项目下载并安装到本地：
+仓库：https://github.com/Robertlaw1983/dingdongChicken20261231
+
+请按以下步骤做，每步做完告诉我结果：
+1. 用 git clone 拉取仓库到桌面（没有 git 就下载 ZIP 再解压）。
+2. 进入项目目录，执行 npm install 安装 Electron 等依赖。
+3. 检查 ffmpeg 是否可用、且是否带 rubberband 滤镜
+   （命令：ffmpeg -filters | findstr rubberband），缺了就告诉我怎么装。
+4. 检查 python 与 pip，安装朗读变声所需依赖：
+   pip install edge-tts numpy scipy
+5. 双击项目里的「启动叮咚鸡桌宠.vbs」把桌宠跑起来，确认桌面上出现了鸡。
+6. 生成带图标的桌面快捷方式：node scripts/gen-lnk.cjs
+
+注意：绝对不要执行 npm run build。这个项目的有效代码在 out/ 目录，
+src/ 是过时的早期骨架，跑 build 会覆盖 out/ 导致桌宠功能全丢。
+这一点仓库 README 里也写了。</code></pre>
+      <div class="box ok">
+        <span class="t">Agent 能帮你做什么</span>
+        自动 clone、装依赖、检测 ffmpeg / Python 环境、启动桌宠、生成桌面快捷方式，并在报错时直接读日志定位原因。遇到卡住的地方，把报错原文丢给它继续问即可。
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="unzip">
+  <h2><span class="n">3</span>打开 / 解压 ZIP 文件</h2>
+  <p>下载得到的文件名形如 <code>dingdongChicken20261231-main.zip</code>，约 10 MB。</p>
+
+  <h3>Windows</h3>
+  <ol class="steps">
+    <li><b>先解压，不要直接在压缩包里双击运行。</b>在 zip 上右键 →
+      <span class="kbd">全部解压缩…</span>（Extract All）→ 选一个<b>不含中文和空格</b>的目标目录，
+      例如 <code>D:\dingdong</code> → <span class="kbd">解压</span>。</li>
+    <li>解压后得到 <code>dingdongChicken20261231-main</code> 文件夹，进去能看到
+      <code>out</code>、<code>data</code>、<code>scripts</code>、<code>package.json</code>、
+      <code>启动叮咚鸡桌宠.vbs</code> 等，说明解压完整。</li>
+    <li>建议把文件夹改名为短名（如 <code>dingdong</code>）并放到浅层路径，后续命令更省心。</li>
+  </ol>
+
+  <div class="box danger">
+    <span class="t">别犯的错：直接在压缩包里双击文件</span>
+    Windows 资源管理器打开 zip 时只是"预览"，双击里面的 <code>.vbs</code> 会失败或行为异常，因为程序找不到同级的 <code>out/</code>、<code>data/</code>。<b>必须先完整解压到磁盘。</b>
+  </div>
+
+  <div class="box warn">
+    <span class="t">中文文件名变成乱码？</span>
+    包内 <code>data/sfx/</code> 下有中文命名的音色文件（如「叮咚鸡_金属质感.wav」）。若你用某些第三方解压工具解出乱码，说明该工具没用 UTF-8 解码文件名 —— 改用 Windows 自带的「全部解压缩」，或 7-Zip（<span class="kbd">右键 → 7-Zip → 提取到当前位置</span>），都能正确还原中文名。乱码不影响程序运行，但会让对应音效找不到。
+  </div>
+
+  <h3>macOS</h3>
+  <p>双击 zip 即由「归档实用工具」自动解压，得到同名文件夹。若之后要启动，先给脚本执行权限：</p>
+  <pre><button class="copy">复制</button><code>cd dingdongChicken20261231-main
+chmod +x 启动叮咚鸡桌宠.command</code></pre>
+
+  <h3>Linux</h3>
+  <pre><button class="copy">复制</button><code>unzip dingdongChicken20261231-main.zip
+cd dingdongChicken20261231-main</code></pre>
+
+  <h3>校验完整性（可选）</h3>
+  <p>解压后应有 <b>122 个文件</b>。想确认没丢文件，在项目目录执行：</p>
+  <pre><button class="copy">复制</button><code>git clone https://github.com/Robertlaw1983/dingdongChicken20261231.git ref-check
+cd ref-check &amp;&amp; git ls-files | wc -l</code></pre>
+</section>
+
+<section id="run">
+  <h2><span class="n">4</span>安装与启动</h2>
+
+  <div class="box danger">
+    <span class="t">第一步必须做：npm install</span>
+    包里<b>不含</b> <code>node_modules/</code>，Electron 运行时不在其中。不装依赖直接双击启动器，会提示"找不到 Electron"。
+  </div>
+
+  <h3>4.1 装 Node 与依赖</h3>
+  <ol class="steps">
+    <li>装 Node.js（建议 <b>20 或 22 LTS</b>）：<a href="https://nodejs.org/">nodejs.org</a> 下载安装，一路下一步。装完新开一个终端验证：
+      <pre><button class="copy">复制</button><code>node -v
+npm -v</code></pre></li>
+    <li>进入解压后的项目目录，安装依赖（约 200 MB，主要是 Electron；视网速 1～5 分钟）：
+      <pre><button class="copy">复制</button><code>cd dingdongChicken20261231-main
+npm install</code></pre></li>
+    <li>看到 <code>added XXX packages</code> 且目录里出现 <code>node_modules\electron\dist\electron.exe</code>，即安装成功。</li>
+  </ol>
+  <div class="box info">
+    <span class="t">npm install 很慢或超时</span>
+    切换国内镜像后重试：<pre><button class="copy">复制</button><code>npm config set registry https://registry.npmmirror.com
+npm install</code></pre>
+    Electron 二进制单独走镜像：<pre><button class="copy">复制</button><code>set ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/
+npm install</code></pre>
+    （macOS / Linux 用 <code>export ELECTRON_MIRROR=...</code>）
+  </div>
+
+  <h3>4.2 启动桌宠（Windows）</h3>
+  <table>
+    <tr><th>方式</th><th>怎么做</th><th>说明</th></tr>
+    <tr>
+      <td><b>双击启动器</b><br>（推荐）</td>
+      <td>双击项目目录里的 <code>启动叮咚鸡桌宠.vbs</code></td>
+      <td>静默启动，无黑窗。启动后桌面右下角出现叮咚鸡，并弹出欢迎气泡「楼上的下来搞盒蒜，我是你的桌宠叮咚鸡」。</td>
+    </tr>
+    <tr>
+      <td><b>带图标的桌面快捷方式</b></td>
+      <td><pre style="margin:0"><code>node scripts/gen-lnk.cjs</code></pre></td>
+      <td>在桌面生成 <code>叮咚鸡.lnk</code>，显示 2D 扁平鸡图标，之后双击它即可启动。脚本自动定位项目根，clone 到任何位置都能用。</td>
+    </tr>
+    <tr>
+      <td>命令行（看日志）</td>
+      <td><pre style="margin:0"><code>npm run dev</code></pre></td>
+      <td>排查问题时用，日志直接打在终端。</td>
+    </tr>
+  </table>
+
+  <div class="box warn">
+    <span class="t">安全软件弹窗拦截 .vbs？</span>
+    少数安全软件会拦脚本宿主启动程序。两个绕法：① 用上面的 <code>gen-lnk.cjs</code> 生成 lnk，双击 lnk 启动；② 直接手动跑
+    <pre style="margin:6px 0 0"><code>node_modules\electron\dist\electron.exe out\main\index.js</code></pre>
+  </div>
+
+  <h3>4.3 启动桌宠（macOS）</h3>
+  <pre><button class="copy">复制</button><code>chmod +x 启动叮咚鸡桌宠.command   # 只需首次
+open 启动叮咚鸡桌宠.command        # 或在访达里双击</code></pre>
+  <p>首次可能被 Gatekeeper 拦（未签名脚本），在「系统设置 → 隐私与安全性」里点「仍要打开」。Mac 上还有额外适配工作，见<a href="#mac">第 9 节</a>。</p>
+
+  <h3>4.4 基本用法</h3>
+  <ul>
+    <li><b>单击</b>桌宠 → 打开对话框；<b>拖动</b>桌宠 → 移动位置（会自动记住）。
+      拖到屏幕边缘时对话框仍可正常显示。</li>
+    <li><b>对话框</b>：打开即自动铺到屏幕宽度的 90%；按住<b>标题栏空白处</b>可拖动整个对话框；
+      鼠标移到<b>对话框左缘</b>会变成左右箭头光标，按住拖动可调整宽度（左侧会话列表恒为 170px 不变）。</li>
+    <li><b>右键</b>桌宠 → 菜单：切换形象、导入形象、调整大小、开机自启、退出桌宠等。</li>
+    <li><b>导入形象</b>：把 PNG / JPG / GIF 直接拖到桌宠上，或右键选「导入形象…」，面板会实时预览去背景效果。</li>
+    <li><b>AI 对话与朗读</b>需要在设置里填自己的模型 API Key（包内不含任何密钥）。未配置时桌宠仍可正常显示、拖动、播放音效。</li>
+  </ul>
+</section>
+
+<section id="deps">
+  <h2><span class="n">5</span>环境依赖</h2>
+  <table>
+    <tr><th>依赖</th><th>是否必需</th><th>版本 / 说明</th><th>安装</th></tr>
+    <tr>
+      <td><b>Node.js</b></td><td>必需</td>
+      <td>20 或 22 LTS（开发机为 22.x）</td>
+      <td><a href="https://nodejs.org/">nodejs.org</a></td>
+    </tr>
+    <tr>
+      <td><b>Electron 33</b></td><td>必需</td>
+      <td>由 <code>npm install</code> 自动装入 <code>node_modules</code></td>
+      <td><code>npm install</code></td>
+    </tr>
+    <tr>
+      <td>Windows 10/11</td><td>必需</td>
+      <td>当前构建产物在 Windows 上验证通过；macOS 需自行适配</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td><b>Python 3.11+</b></td><td>朗读功能需要</td>
+      <td>开发机为 3.13</td>
+      <td><a href="https://www.python.org/">python.org</a>，安装时勾选 Add to PATH</td>
+    </tr>
+    <tr>
+      <td><code>edge-tts</code></td><td>朗读功能需要</td>
+      <td>7.4.3（微软 TTS 在线合成，免费无需 Key，需联网）</td>
+      <td><code>pip install edge-tts</code></td>
+    </tr>
+    <tr>
+      <td><code>numpy</code> / <code>scipy</code></td><td>朗读功能需要</td>
+      <td>2.3.5 / 1.18.1（频谱包络匹配与金属腔处理）</td>
+      <td><code>pip install numpy scipy</code></td>
+    </tr>
+    <tr>
+      <td><b>ffmpeg</b></td><td>朗读功能需要</td>
+      <td><b>必须带 rubberband 滤镜</b>（用于升调与变速）</td>
+      <td>Windows：<a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev</a> 的 essentials 版即含；macOS：<code>brew install ffmpeg</code></td>
+    </tr>
+    <tr>
+      <td>模型 API Key</td><td>AI 对话需要</td>
+      <td>自备，在桌宠设置面板填写；包内不含任何密钥</td>
+      <td>—</td>
+    </tr>
+  </table>
+
+  <h3>一键检查环境</h3>
+  <p>把下面几行贴进终端，逐条确认输出正常：</p>
+  <pre><button class="copy">复制</button><code>node -v                                        &amp;&amp; npm -v
+python --version                               &amp;&amp; pip --version
+ffmpeg -version | head -1
+ffmpeg -filters | findstr rubberband           # macOS/Linux 用 grep 替代 findstr
+python -c "import edge_tts,numpy,scipy;print('py deps OK')"</code></pre>
+  <div class="box warn">
+    <span class="t">缺 rubberband 会怎样</span>
+    <code>ffmpeg -filters</code> 里查不到 rubberband，则朗读变声会失败（桌宠其余功能不受影响）。Windows 换 gyan.dev 的 <b>essentials</b> 或 full 构建；macOS 执行 <code>brew install rubberband</code> 后重装 ffmpeg，或改用带 <code>librubberband</code> 的构建。
+  </div>
+</section>
+
+<section id="pitfall">
+  <h2><span class="n">6</span>必读：三个致命坑</h2>
+
+  <div class="box danger">
+    <span class="t">坑 1：不要执行 npm run build（会毁掉桌宠）</span>
+    本项目的<b>有效代码在 <code>out/</code> 目录</b>（构建产物，但已是唯一可用版本），而 <code>src/</code> 是早期 TypeScript/React 骨架，<b>与 out/ 并不同步</b>，缺少后来实现的全部功能。<br><br>
+    一旦执行 <code>npm run build</code>（即 <code>electron-vite build</code>），会用 <code>src/</code> 的过时骨架<b>覆盖</b> <code>out/</code>，结果是：对话框、朗读变声、日程、连接器通知等功能全部消失，且无法从 src 重新生成。<br><br>
+    <b>正确做法</b>：clone 后只跑 <code>npm install</code>，然后直接启动，<b>不需要 build</b>。<code>out/</code> 已随仓库一起提供。
+  </div>
+
+  <div class="box danger">
+    <span class="t">坑 2：环境变量污染会让 Electron 退化成 Node</span>
+    若你的终端里设过 <code>ELECTRON_RUN_AS_NODE=1</code>（常见于从其他 Electron 项目或某些 AI 助手的终端里启动），Electron 会以纯 Node 模式运行，立刻崩溃并报 <code>app.setPath is not a function</code> 之类的错。<br>
+    项目自带的 <code>.vbs</code> / <code>.command</code> 启动器<b>已自动清理</b>这三个变量（<code>NODE_OPTIONS</code>、<code>ELECTRON_RUN_AS_NODE</code>、<code>ELECTRON_RENDERER_URL</code>），所以推荐用启动器。若手动跑命令行，先执行：
+    <pre style="margin:6px 0 0"><code>set ELECTRON_RUN_AS_NODE=      :: Windows cmd
+unset ELECTRON_RUN_AS_NODE     # macOS / Linux / Git Bash</code></pre>
+  </div>
+
+  <div class="box danger">
+    <span class="t">坑 3：路径含中文或空格</span>
+    把项目放在 <code>C:\Users\张三\我的 文档\桌宠\</code> 这类路径下，部分子流程（Python 变声、ffmpeg 调用）可能因编码问题失败。<br>
+    <b>建议</b>：放到纯英文短路径，例如 <code>D:\dingdong</code>。
+  </div>
+</section>
+
+<section id="limits">
+  <h2><span class="n">7</span>局限性（如实列出）</h2>
+
+  <h3>平台与打包</h3>
+  <ul>
+    <li><b>只支持 Windows。</b>虽然仓库里有 macOS 的 <code>.command</code> 启动脚本，但当前 <code>out/</code> 是在 Windows 上构建并验证的，Mac 上运行还需完成<a href="#mac">第 9 节</a>列出的适配项，<b>不保证开箱可用</b>。Linux 未测试。</li>
+    <li><b>没有免安装的单文件 exe。</b>项目保留了 electron-builder 便携版配置（<code>npm run dist</code>），但在开发机的安全策略下，打包工具往 <code>dist</code> 目录写入 / 重命名 exe 的动作被拦截，因此没能产出单文件 exe。换一台无此限制的机器可直接 <code>npm run dist</code>。当前用 vbs / lnk 启动器达到"双击即用"的等效体验。</li>
+    <li><b>必须先 npm install。</b>因为不含 <code>node_modules</code>，拿到包不能直接双击运行，需联网安装约 200 MB 依赖。</li>
+  </ul>
+
+  <h3>代码结构</h3>
+  <ul>
+    <li><b><code>src/</code> 与 <code>out/</code> 不同步</b>（见坑 1）。这是当前最大的技术债：<code>src/</code> 只是 Target 0～2 阶段的骨架，后续功能全部直接改在 <code>out/</code> 的产物上。想二次开发，请直接改 <code>out/</code> 下的 <code>main/*.js</code>、<code>renderer/assets/pet-agent.js</code>、<code>pet-agent.css</code>，改完重启桌宠即可（渲染层可热重载），<b>不要动 build 流程</b>。</li>
+    <li><b>无自动化测试覆盖。</b>只有两个零散的 <code>*.test.js</code>；本轮的功能验证靠 CDP 端到端脚本（<code>scripts/verify-chat-width.cjs</code>，22 项断言）人工触发，未接入 CI。</li>
+    <li><b>TypeScript 类型检查不通过。</b><code>npm run typecheck</code> 针对的是过时的 <code>src/</code>，与 <code>out/</code> 实际实现已脱节。</li>
+  </ul>
+
+  <h3>AI 与语音</h3>
+  <ul>
+    <li><b>朗读依赖第三方在线服务。</b>TTS 走 <code>edge-tts</code>（微软在线合成），<b>需要联网</b>，且受对方服务条款与可用性约束；服务变更或限流会导致朗读失败。已知的服务端缺陷：<code>rate="+10%"</code> 与特定文本组合会确定性返回全频带噪块，因此项目里把 rate 锁死为 <code>+0%</code>，提速改由本地 rubberband 的 tempo 承担 —— <b>请勿把 rate 改回非 0 值</b>。</li>
+    <li><b>约 16 kHz 有系统性哨音残留。</b>滤波链的 <code>lowpass=12000</code> 截止边被升调（×1.3357）推到约 16 kHz，形成一条能量较低的贯穿亮线。未修（听感影响小）。如需治理：在升调之后再加一道 <code>lowpass≈11000</code> 或 notch。</li>
+    <li><b>AI 对话需自备 API Key</b>，且对话质量、多模态、联网搜索能力完全取决于你所配置的模型；项目本身不含任何密钥，也不代为保管。</li>
+    <li><b>变声效果偏"金属腔"风格。</b>频谱包络匹配 + 非谐波泛音 + 环形卷积是刻意做出的卡通金属质感，不是高保真人声还原。</li>
+  </ul>
+
+  <h3>功能边界</h3>
+  <ul>
+    <li><b>去背景不是 AI 抠图。</b>只处理"从图片边缘连通的纯色 / 近似纯色区域"，对已透明、或以人物为主、背景复杂的图基本无效。GIF 逐帧处理上限 120 帧、最大边缩到 512px。</li>
+    <li><b>日程与通知依赖外部连接器。</b>右键「我的日程」的统计需要 WorkBuddy 侧已连接的连接器写回缓存；本机实测腾讯会议 CLI 有每日调用次数上限，超限即按 0 处理，不影响桌宠其余功能。</li>
+    <li><b>对话框宽度受屏幕尺寸约束。</b>窗口右缘恒贴屏幕右下、宠物固定在右下角，所以卡片右缘在屏幕上的位置是锁死的，<b>加宽只能由窗口左缘向左扩展</b>；这也是拉宽把手放在左缘的原因。上限为屏幕工作区宽度的 90%，下限对应卡片 420px。在 1152px 宽的工作区上，最大窗宽 1037px、卡片最大 697px。</li>
+    <li><b>对话态下拖动宠物本体会跳变。</b>已知缺陷：底层拖动公式把"相对图片的偏移"当成"相对窗口的偏移"用，宠物态恰好正确、对话态一拖就跳。当前通过标题栏拖动把手规避（把手用增量累加，工作正常），本体拖动的缺陷未修。</li>
+    <li><b>单实例不互斥。</b>重复双击启动器会开出多个桌宠实例，需自行在右键菜单退出多余的。</li>
+  </ul>
+
+  <h3>素材与合规</h3>
+  <ul>
+    <li><b>美术与音频素材非商用。</b>详见<a href="#license">第 10 节</a>：代码是 GPL-3.0（允许商用），但内置形象、音效、音色模板属第三方非商用授权，<b>不能随代码一起商用</b>。要商用请把素材换成你自己有权使用的。</li>
+    <li><b>HY娘形象未接入。</b>路线图里的 Target 8 素材接入尚未完成，<code>src/assets/pets/hy-chan/</code> 目前只有说明文件。</li>
+  </ul>
+</section>
+
+<section id="dev">
+  <h2><span class="n">8</span>开发过程</h2>
+
+  <h3>思路来源</h3>
+  <p>借鉴 <code>dsh-dpet</code> 的分层思路（前后端分离、7 态状态机、2D 果冻变形 + 3D glb 双渲染、本地形象库、密钥不回传），但<b>不绑定 DSH 插件环境</b>，而是做成独立的 Electron 桌面应用，状态源与对话后端面向 WorkBuddy 适配。</p>
+
+  <h3>阶段推进</h3>
+  <table>
+    <tr><th>阶段</th><th>内容</th><th>状态</th></tr>
+    <tr><td>Target 0</td><td>项目骨架搭建</td><td>完成</td></tr>
+    <tr><td>Target 1</td><td>最小可运行的 Electron 透明置顶窗口</td><td>完成</td></tr>
+    <tr><td>Target 2</td><td>2D 形象导入与去背景（含 GIF 逐帧处理）</td><td>完成</td></tr>
+    <tr><td>Target 3～7</td><td>动作引擎、状态机、气泡、设置面板与持久化</td><td>部分完成</td></tr>
+    <tr><td>半 Agent 化</td><td>对话框、AI 问答、TTS 朗读变声、日程提醒、连接器通知</td><td>完成（直接改在 out/）</td></tr>
+    <tr><td>Target 8</td><td>打包发布与 HY娘素材接入</td><td>未完成（打包被安全策略拦截）</td></tr>
+  </table>
+
+  <h3>几个值得一提的技术攻关</h3>
+  <ul>
+    <li><b>单窗口双态模型。</b>宠物态（300×300，按 scale 缩到 90×90）与对话态（最大 1037×640）共用同一个 BrowserWindow，通过切换 <code>contentSize</code> + <code>position</code> 实现，避免多窗口焦点与层级管理的麻烦；宠物图片在对话态下定位到窗口右下角，视觉上仍是"鸡在右下角、对话框在旁边"。</li>
+    <li><b>对话框拖不动。</b>根因是卡片完全没有拖动监听，而底层已有的宠物拖动公式存在坐标错位（把相对图片的偏移当相对窗口用），对话态下一拖就跳变出屏。解法：新增标题栏拖动把手，用「窗口起点 + 增量累加」而非绝对差值 —— 因为窗口移动后若光标静止，操作系统会对静止光标补发 mousemove，绝对差值会形成反馈回环把窗口带偏。再加 <code>e.buttons === 0</code> 与窗口 blur 兜底，防止光标移出窗口后收不到 mouseup 导致拖动状态卡死。</li>
+    <li><b>拉宽把手为什么在左缘。</b>窗口右缘恒定贴屏幕右下、宠物固定在右下角，卡片右缘在屏幕上的位置因此锁死 —— 右缘把手怎么拖都不会动。变宽只能靠窗口左缘向左扩展，所以把手放左缘，且「向左拖 = 变宽」，拖拽方向与结果方向一致。渲染层只上报光标屏幕坐标与抓取内缩距，宽度由主进程按右缘锚定反算并 clamp；不让渲染层自己算，是因为窗口移动会平移视口坐标系，用 clientX 或 innerWidth 都构成反馈回环。</li>
+    <li><b>桌面快捷方式带自定义图标。</b>桌面原本的入口是 <code>.vbs</code>，而 Windows 对 vbs 强制使用系统脚本宿主图标，无法自定义。改注册表 <code>DefaultIcon</code> 属于全局改动、影响所有 vbs，被否掉。最终用 <code>.lnk</code> 承载图标。<b>手写 MS-SHLLINK 二进制这条路走不通</b>：试遍 LinkFlags（0xB9 / 0xF2）与 LinkInfo 头（0x18 / 0x1C）四种组合，每次结构自检全绿，资源管理器就是一律静默拒执行，真凶是缺 <code>HasLinkTargetIDList</code>，而 IDList 结构手写极其复杂。改用 Windows 官方 COM 接口 <code>WScript.Shell.CreateShortcut</code> 后一次成功，格式由系统保证。</li>
+    <li><b>朗读时的长金属噪音。</b>五组对照实验钉死根因：<code>edge-tts</code> 服务端对 <code>rate="+10%"</code> 与特定文本组合会<b>确定性</b>返回全频带网格噪块（同一文本三次合成的字节完全相同、mp3 帧完整无解码错误、纯中文文本也复现、改 +0% / +20% 均干净），本地变声链的升调与金属腔高 Q 共振峰只是把噪块放大成了刺耳鸣响。修复方式是把 rate 锁回 <code>+0%</code>，提速改由本地 rubberband 的 tempo 承担。另一个易忽略的点：TTS 缓存键是朗读文本的 SHA1，与 rate / tempo 无关，所以必须手动删掉旧的噪音缓存文件，否则永远命中旧结果。</li>
+    <li><b>2D 扁平图标。</b>以现有立绘为参考转绘成 2D 扁平透明底风格，再用 ffmpeg lanczos 缩放出 7 档尺寸（16/24/32/48/64/128/256），配一个自写的 PNG-in-ICO 打包器组装成 <code>icon.ico</code>（ICONDIR 6 字节 + 每档 ICONDIRENTRY 16 字节 + PNG 数据，带条目偏移自校验）。</li>
+  </ul>
+
+  <h3>测试方法论上的一课</h3>
+  <p>用 CDP（Chrome DevTools Protocol）派发合成鼠标事件来验证拖动交互时，遇到"时好时坏、结果随机"的假失败。埋点取证后真相是：<b>操作系统会对静止光标补发带真实坐标的 mousemove</b>，被注册在 <code>window</code> 上的监听器当作用户拖拽处理，污染了断言。改为直接调用被测 IPC 做确定性验证后一次通过。另一条经验：通过 <code>contextBridge</code> 暴露的对象属性是只读的，给它挂 hook 的赋值会静默失败，不能用这种方式做拦截。</p>
+</section>
+
+<section id="mac">
+  <h2><span class="n">9</span>如何用 WorkBuddy 开发 Mac 版</h2>
+  <p>仓库已带 macOS 启动脚本 <code>启动叮咚鸡桌宠.command</code>，但它只解决"怎么启动"，真正的移植工作在平台差异上。下面是把这套流程交给 WorkBuddy 上 Agent 的推荐做法。</p>
+
+  <h3>9.1 准备</h3>
+  <ol class="steps">
+    <li>在 Mac 上装 <a href="https://www.workbuddy.cn/">WorkBuddy</a>，登录。</li>
+    <li>装基础工具：Xcode Command Line Tools（<code>xcode-select --install</code>）、Node 20/22、Python 3.11+、Homebrew。</li>
+    <li>把仓库拉到本地：
+      <pre><button class="copy">复制</button><code>git clone https://github.com/Robertlaw1983/dingdongChicken20261231.git
+cd dingdongChicken20261231
+npm install</code></pre></li>
+    <li>装音频依赖：
+      <pre><button class="copy">复制</button><code>brew install ffmpeg rubberband
+ffmpeg -filters | grep rubberband      # 确认能查到
+pip3 install edge-tts numpy scipy</code></pre></li>
+    <li>先验证能不能跑起来：
+      <pre><button class="copy">复制</button><code>chmod +x 启动叮咚鸡桌宠.command
+open 启动叮咚鸡桌宠.command</code></pre>
+      被 Gatekeeper 拦就到「系统设置 → 隐私与安全性」点「仍要打开」。</li>
+  </ol>
+
+  <h3>9.2 把任务交给 Agent</h3>
+  <p>在 WorkBuddy 里打开这个项目目录，把下面这段贴给 Agent（已包含最关键的避坑提示）：</p>
+  <pre><button class="copy">复制</button><code>我要把这个 Windows 上开发的 Electron 桌宠移植到 macOS。
+项目根目录就是当前工作区。
+
+最重要的前提，请先记住并全程遵守：
+- 有效代码在 out/ 目录（out/main/*.js、out/preload/index.js、
+  out/renderer/assets/pet-agent.js 与 pet-agent.css）。
+- src/ 是过时的早期骨架，与 out/ 不同步，只是历史遗留。
+- 绝对不要执行 npm run build 或 electron-vite build，
+  那会用过时骨架覆盖 out/，把现有功能全部毁掉。
+- 所有修改都直接改 out/ 下的文件，改完重启应用验证。
+
+请按顺序做，每完成一项先给我看结果再进入下一项：
+1. 通读 out/main/index.js 与 out/main/pet-agent.js，列出所有
+   Windows 专有假设（路径分隔符、盘符、注册表/启动项、
+   进程调用、屏幕与 workArea 计算、窗口定位）。
+2. 逐项给出 macOS 对应实现方案，先不要动手改，让我确认。
+3. 开机自启：Windows 用的是启动文件夹，Mac 应改用 LaunchAgent
+   （~/Library/LaunchAgents 下的 plist），或用
+   app.setLoginItemSettings。给出你的选择理由。
+4. 桌面快捷方式：Windows 用 gen-lnk.cjs 生成 .lnk，
+   Mac 需要等价方案（.command 脚本 + 自定义图标，
+   或用 Automator 做成 .app），并保留 2D 扁平鸡图标。
+5. 屏幕尺寸与对话框宽度：确认 screen.getPrimaryDisplay().workAreaSize
+   在 Mac 上（含刘海屏与 Retina 缩放）返回的是逻辑像素还是物理像素，
+   必要时修正 90% 上限与宠物区 340px 的换算。
+6. 音频链路：确认 ffmpeg 带 rubberband、edge-tts 可用，
+   跑通一次完整朗读并检查有无噪音。
+7. 通知与气泡窗口：透明置顶窗口在 Mac 上的行为差异
+   （visibleOnAllWorkspaces、setAlwaysOnTop 层级、透明背景是否发黑）。
+8. 最后用 electron-builder 产出 .dmg 或 .app，
+   并说明未签名应用在别人机器上如何绕过 Gatekeeper。
+
+每步都要实际运行验证，不要只看代码就下结论。</code></pre>
+
+  <h3>9.3 主要适配点清单</h3>
+  <table>
+    <tr><th>项目</th><th>Windows 现状</th><th>macOS 需要改成</th></tr>
+    <tr><td>启动器</td><td><code>.vbs</code>（静默调用 electron.exe）</td><td><code>.command</code>（已提供）或打包成 <code>.app</code></td></tr>
+    <tr><td>Electron 路径</td><td><code>node_modules\electron\dist\electron.exe</code></td><td><code>node_modules/electron/dist/Electron.app/Contents/MacOS/Electron</code>（脚本已处理）</td></tr>
+    <tr><td>桌面快捷方式</td><td>COM 生成 <code>.lnk</code> + <code>icon.ico</code></td><td><code>.command</code> / Automator 应用 + <code>icon.icns</code>（需把 ico 转 icns）</td></tr>
+    <tr><td>开机自启</td><td>复制到启动文件夹</td><td>LaunchAgent plist 或 <code>app.setLoginItemSettings</code></td></tr>
+    <tr><td>路径写法</td><td>反斜杠、盘符 <code>C:\</code>、<code>%APPDATA%</code></td><td>正斜杠、<code>~</code>、<code>app.getPath('userData')</code></td></tr>
+    <tr><td>右键菜单 / 托盘</td><td>原生菜单</td><td>Electron API 跨平台可用，但需注意 Mac 菜单栏惯例</td></tr>
+    <tr><td>ffmpeg</td><td>gyan.dev essentials 版</td><td><code>brew install ffmpeg rubberband</code>，需验证滤镜存在</td></tr>
+    <tr><td>打包产物</td><td>便携 exe（本机被拦截未产出）</td><td><code>.dmg</code> / <code>.app</code>；未签名需说明 Gatekeeper 绕法</td></tr>
+    <tr><td>Retina / 刘海屏</td><td>scaleFactor = 1</td><td>scaleFactor 常为 2，需核对尺寸计算是否按逻辑像素</td></tr>
+  </table>
+
+  <div class="box ok">
+    <span class="t">给 Agent 协作的三条经验</span>
+    <ul style="margin:6px 0 0">
+      <li><b>要求它先列清单再动手。</b>跨平台移植最怕边改边漏，先让它把"所有平台专有假设"一次性列全，你审一遍再开工。</li>
+      <li><b>要求每步实机验证。</b>本项目多次出现"代码看着对、运行就是不对"的情况（比如手写的快捷方式结构自检全绿却被系统拒执行）。让 Agent 真跑一遍、拿实际输出说话，比读代码可靠得多。</li>
+      <li><b>把踩过的坑写进提示词。</b>上面那段提示里已经写死了"不许 build、有效代码在 out/"，这类关键约束不写清楚，Agent 很可能一头撞进去且难以回退。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="license">
+  <h2><span class="n">10</span>协议与版权</h2>
+
+  <h3>代码：GPL-3.0</h3>
+  <p>本项目<b>代码</b>采用 <b>GNU General Public License v3.0（GPL-3.0-only）</b>，完整条款见仓库根目录的
+    <a href="https://github.com/Robertlaw1983/dingdongChicken20261231/blob/main/LICENSE"><code>LICENSE</code></a> 文件。</p>
+  <p style="background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:14px">
+    Copyright (C) 2026 Robert Law
+  </p>
+  <p>你可以自由使用、修改、分发代码，<b>也可以商用</b>，但必须：</p>
+  <ul>
+    <li>保留上述版权声明与 <code>LICENSE</code> 全文；</li>
+    <li>任何修改版都要标明「已修改」及修改日期；</li>
+    <li>分发时以<b>同样的 GPL-3.0</b> 授权整个作品（含源码），不得改为闭源许可。</li>
+  </ul>
+
+  <div class="box danger">
+    <span class="t">重要：GPL 的代码许可不覆盖美术与音频素材</span>
+    <code>data/pets/</code>、<code>src/assets/pets/</code> 下的形象图片，<code>data/sfx/</code> 下的音效，以及 <code>data/tts/*.npz</code> 音色模板，属于<b>第三方素材</b>：叮咚鸡形象源自网络迷因与 AI 生成图，HY娘为社区非官方二创形象，多为 CC BY-NC-SA / 非商用授权。<br><br>
+    它们<b>不适用 GPL 的商用许可</b>，只能用于个人学习与非商业用途，使用时须保留原作者署名，不得商用、不得转授权。<br><br>
+    换句话说：你可以自由复用这套 Electron 桌宠框架<b>代码</b>（含商用），但要把内置形象、音效、音色换成你自己有权使用的素材。通过「导入形象」功能自行导入的素材，其版权由你自行确认。
+  </div>
+
+  <h3>免责声明</h3>
+  <p>本项目按 GPL-3.0 第 15、16 条<b>不提供任何担保</b>，作者不承担使用后果责任。朗读功能依赖第三方在线 TTS 服务，其可用性与合规性由该服务方决定；AI 对话依赖你自行配置的模型服务，请遵守相应服务条款。</p>
+</section>
+
+<footer>
+  叮咚鸡桌宠 · dingdongChicken20261231 · GPL-3.0<br>
+  <a href="https://github.com/Robertlaw1983/dingdongChicken20261231">github.com/Robertlaw1983/dingdongChicken20261231</a><br>
+  本页面由项目维护者编写，最后更新 2026-12-31
+</footer>
+
+</div>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var pre = btn.parentElement;
+    var code = pre.querySelector('code');
+    var text = code ? code.innerText : pre.innerText;
+    var done = function(){
+      var old = btn.textContent;
+      btn.textContent = '已复制';
+      setTimeout(function(){ btn.textContent = old; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); });
+    } else {
+      fallback(text, done);
+    }
+  });
+});
+function fallback(text, done){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); done(); } catch(e) {}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>

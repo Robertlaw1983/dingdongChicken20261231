@@ -1,0 +1,36 @@
+// 用 Windows 官方 COM 接口（WScript.Shell.CreateShortcut）生成带图标的桌面快捷方式。
+// 必须以 UTF-16LE + BOM 保存，cscript 才能正确解析中文路径。
+//
+// 为什么用 COM 而不是手写字节：手写 MS-SHLLINK 二进制流连续多版被 Explorer 拒执行
+// （根因是缺 HasLinkTargetIDList，IDList 结构手写极复杂）。COM 产出的 lnk 是系统
+// 自己认的格式，双击 100% 可用。
+//
+// 用法（项目根目录下执行）：
+//   node scripts/gen-lnk.cjs            → 生成到桌面「叮咚鸡.lnk」
+//   node scripts/gen-lnk.cjs "输出路径.lnk"
+// gen-lnk.cjs 负责把本文件转码为 UTF-16LE 再交给 cscript 执行。
+
+// ---- 由项目根推导所有路径（不硬编码，clone 到任何位置都能用）----
+// 本文件位于 <项目根>\scripts\，往上两级即项目根
+var fso = new ActiveXObject("Scripting.FileSystemObject");
+var here = fso.GetParentFolderName(WScript.ScriptFullName);          // <根>\scripts
+var ROOT = fso.GetParentFolderName(here);                            // <根>
+var ICON = ROOT + "\\build\\icon.ico";
+
+var shell = new ActiveXObject("WScript.Shell");
+var outPath = WScript.Arguments.length > 0
+  ? WScript.Arguments(0)
+  : shell.SpecialFolders("Desktop") + "\\叮咚鸡.lnk";
+
+var lnk = shell.CreateShortcut(outPath);
+// 直接指向项目的 vbs 启动器：双击快捷方式 = 双击 vbs（vbs 内部会清理 NODE 环境变量，
+// 防止 Electron 退化成 Node；并在找不到同目录依赖时回退到固定项目路径）
+lnk.TargetPath = ROOT + "\\启动叮咚鸡桌宠.vbs";
+lnk.WorkingDirectory = ROOT;
+lnk.IconLocation = ICON + ",0";
+lnk.WindowStyle = 7;              // 7 = 最小化启动，避免黑窗一闪
+lnk.Description = "叮咚鸡桌宠";
+lnk.Save();
+WScript.Echo("LNK saved: " + outPath);
+WScript.Echo("  target : " + lnk.TargetPath);
+WScript.Echo("  icon   : " + lnk.IconLocation);

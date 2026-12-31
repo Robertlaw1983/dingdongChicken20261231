@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-final/
+dist-pet/
+data/tts/__pycache__/
+*.log
+.DS_Store
+.vscode/
+# 由 scripts/gen-lnk.cjs 从 mklnk-src.txt 转码生成（UTF-16LE+BOM），属构建产物
+scripts/mklnk.js
+# TTS / 对话缓存与运行时产物（音色模板 data/sfx、data/tts/*.npz 需保留，故只忽略缓存目录）
+data/cache/
+data/conversations/

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>harness+deepseek能做桌宠，workbuddy更能！</title>
+<style>
+  :root{
+    --bg:#faf7f2; --card:#ffffff; --ink:#2b2622; --sub:#7a6f64;
+    --line:#e8ddcf; --accent:#e8590c; --accent-soft:#fff1e6;
+    --code-bg:#2b2622; --code-ink:#f3ede4; --ok:#2f9e44; --warn:#e8590c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+    line-height:1.85;font-size:16px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px 80px}
+  header.hero{margin:0 -20px 34px;position:relative}
+  header.hero img{width:100%;display:block;border-radius:0 0 18px 18px}
+  header.hero .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 30px 16px;
+    background:linear-gradient(transparent,rgba(20,14,8,.72));color:#fff;
+    font-size:13px;text-align:right;border-radius:0 0 18px 18px}
+  h1{font-size:30px;line-height:1.4;margin:26px 0 6px;letter-spacing:.5px}
+  .meta{color:var(--sub);font-size:13.5px;margin-bottom:26px}
+  .meta b{color:var(--accent)}
+  .lead{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);
+    border-radius:12px;padding:20px 24px;font-size:16.5px;margin:0 0 34px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:26px 28px;margin:0 0 26px}
+  h2{font-size:21px;margin:0 0 16px;display:flex;align-items:center;gap:10px}
+  h2 .n{background:var(--accent);color:#fff;font-size:14px;font-weight:700;
+    padding:3px 10px;border-radius:8px;flex:0 0 auto}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--accent)}
+  p{margin:10px 0}
+  .figs{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+  .figs figure{margin:0;flex:1 1 150px;min-width:130px;text-align:center}
+  .figs img{width:100%;max-width:190px;background:#fff;border:1px solid var(--line);
+    border-radius:12px;padding:8px}
+  .figs figcaption{font-size:12.5px;color:var(--sub);margin-top:6px}
+  .wide img{max-width:100%;width:100%}
+  pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;
+    padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.6;
+    font-family:Consolas,"Cascadia Code",Menlo,monospace;position:relative;margin:14px 0}
+  pre .copy{position:absolute;top:8px;right:8px;background:#4a423a;color:#f3ede4;
+    border:0;border-radius:6px;font-size:11.5px;padding:3px 9px;cursor:pointer}
+  pre .copy:hover{background:var(--accent)}
+  code.inl{background:var(--accent-soft);color:#b34700;border-radius:5px;
+    padding:1px 6px;font-size:13.5px;font-family:Consolas,Menlo,monospace}
+  .box{border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14.5px}
+  .box .t{display:block;font-weight:700;margin-bottom:4px}
+  .box.warn{background:var(--accent-soft);border:1px solid #f5c9a8}
+  .box.ok{background:#ebfbee;border:1px solid #b2e2c0}
+  .box.info{background:#e7f1ff;border:1px solid #b8d4f5}
+  audio{width:100%;margin:6px 0 2px;height:38px}
+  .sfx{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+  .sfx .one{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fffdf9}
+  .sfx .one b{font-size:14px}
+  .sfx .one span{display:block;font-size:12px;color:var(--sub);margin-bottom:2px}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+  th{background:var(--accent-soft)}
+  footer{color:var(--sub);font-size:13px;text-align:center;margin-top:40px;line-height:2}
+  footer a{color:var(--accent)}
+  @media (max-width:640px){ .sfx{grid-template-columns:1fr} h1{font-size:24px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <img src="assets/hero-banner.jpg" alt="题图：放大版叮咚鸡 3D 形象与工厂里焊接的机器人">
+  <div class="cap">题图为 AI 转绘：左为放大版叮咚鸡 3D 形象，右为工厂中焊接的机械臂</div>
+</header>
+
+<h1>harness+deepseek能做桌宠，workbuddy更能！</h1>
+<div class="meta">
+  作者：保镖哥（门外汉一枚） · 写作时间：2026 年最后一天 ·
+  项目：<a href="https://github.com/Robertlaw1983/dingdongChicken20261231" style="color:var(--accent)">dingdongChicken20261231</a> ·
+  <b>个人习作，仅供参考</b>
+</div>
+
+<div class="lead">
+  什么？8月份的deepseek harness让”小肥鱼“桌宠刷了屏，闹起了”鱼灾“？一时间harness作为deepseek的”毛坯房“式agent成为了桌宠的”映射“，其实，这完全没必要，因为harness对于用户来讲，更需要编程基础。实际上，workbuddy对于像保镖哥（作者）这样的”门外汉“来讲，制作桌宠才更为友好。不信，趁着2026年最后1天，保镖哥用着”许愿式编程法“很快完成了这个小小的工程习作……
+</div>
+
+<!-- ============ 01 ============ -->
+<section id="s01">
+  <h2><span class="n">01</span>说干就干，叮咚鸡在桌面上”活“了</h2>
+
+  <p>想法很简单：让一只鸡站在屏幕右下角，会呼吸、会蹦跶、会看我干活。真正动手才明白，桌宠的”活“是三层东西叠出来的：<b>窗口</b>、<b>形象</b>、<b>动作</b>。窗口交给 Electron 33 加 electron-vite 2 来搭（TypeScript 5.7 工程）；形象是一组透明底 2D 立绘；动作则是一张”状态—动画“对照表。至于 three.js，我在依赖里装了 0.170.0，原本许愿做 3D 渲染，后来能力不够，实际跑起来的是 2D 立绘加 CSS 关键帧——这一点我在第 04 节如实交代，不敢含糊。</p>
+
+  <p>窗口的全部秘密，就在下面这几行参数里。无边框、全透明、永远置顶、不进任务栏、不要阴影——五条凑齐，窗口才”消失“，只剩那只鸡悬在桌面上：</p>
+
+  <pre><button class="copy">复制</button><code>// out/main/index.js —— 桌宠主窗口（节选）
+win = new electron.BrowserWindow({
+  width: 300, height: 300,
+  frame: false,        // 无边框：不要标题栏
+  transparent: true,   // 全透明：只剩立绘本身
+  alwaysOnTop: true,   // 永远浮在最上层
+  skipTaskbar: true,   // 不占任务栏
+  resizable: false,
+  hasShadow: false,    // 不要系统阴影，否则透明窗会露出方框
+  show: false,
+  webPreferences: {
+    preload: path.join(__dirname, "../preload/index.js"),
+    contextIsolation: true,   // 渲染层与 Node 隔离
+    nodeIntegration: false,
+    sandbox: false
+  }
+});</code></pre>
+
+  <p>形象”活“起来靠的是状态机：我把桌宠的一天切成七种心情，每种心情对应一个动作。下面这张表是我抄作业抄来的分层思路（借鉴了 dsh-dpet 的状态命名），再按自己的鸡改的映射：</p>
+
+  <pre><button class="copy">复制</button><code>// 七种状态 -> 七种动作（节选）
+const PET_STATES = ["idle","preparing","thinking","tool","replying","done","error"];
+const DEFAULT_MOTION_MAP = {
+  idle: "breathe",      // 待机：呼吸
+  preparing: "look",    // 准备：张望
+  thinking: "nod",      // 思考：点头
+  tool: "hop",          // 干活：蹦跶
+  replying: "turn",     // 回复：转身
+  done: "cheer",        // 完成：欢呼
+  error: "sad"          // 出错：低落
+};</code></pre>
+
+  <p>而”蹦跶“本身是一段 CSS 关键帧：起跳前先蹲、腾空时拉长、落地压扁回弹。几个百分比调来调去，鸡就有了体重感。这是全项目我最得意、也最笨拙的一段代码：</p>
+
+  <pre><button class="copy">复制</button><code>/* 蹦跶：先蹲后跳，落地压扁回弹 */
+@keyframes pet-hop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  15% { transform: translateY(0) scale(1.12, 0.85); }      /* 蓄力下蹲 */
+  35% { transform: translateY(-22%) scale(0.95, 1.08); }    /* 腾空拉长 */
+  55% { transform: translateY(0) scale(1.10, 0.90); }       /* 落地压扁 */
+  72% { transform: translateY(-12%) scale(1, 1); }          /* 小回弹 */
+  88% { transform: translateY(0) scale(1.05, 0.95); }
+}</code></pre>
+
+  <div class="figs">
+    <figure><img src="assets/pet-01-front.png" alt="叮咚鸡主立绘正面"><figcaption>主立绘 · 正面（待机）</figcaption></figure>
+    <figure><img src="assets/pet-03-hop.png" alt="叮咚鸡蹦跶动作"><figcaption>动作 · 蹦跶（干活时）</figcaption></figure>
+    <figure><img src="assets/pet-04-cheer.png" alt="叮咚鸡欢呼动作"><figcaption>动作 · 欢呼（完成时）</figcaption></figure>
+    <figure><img src="assets/pet-05-sad.png" alt="叮咚鸡低落动作"><figcaption>动作 · 低落（出错时）</figcaption></figure>
+  </div>
+
+  <p>跑通的那一刻，鸡在右下角轻轻呼吸，我盯着看了很久。说不上是什么技术含量，但那种”我许愿、它成真“的感觉，确实让加班的晚上好过了一点。</p>
+</section>
+
+<!-- ============ 02 ============ -->
+<section id="s02">
+  <h2><span class="n">02</span>光有形象还不够，得有声</h2>
+
+  <p>鸡有了，还得叫。声音素材是我从 B 站”叮咚鸡“类视频里一段段扒下来的原声：”叮咚鸡“”大狗叫“”楼上的下来搞盒蒜啦“。原声带着视频的底噪和背景音乐，直接用很脏，于是我照着网上的思路搭了一条变声链：先用 edge-tts 合成一句干净的底稿，再用 rubberband 升大约五个半音、把语速提到 1.188 倍，最后和原声做 70/30 的频谱包络融合——让合成声”借“原声的嗓子。四个音色各调了十几遍，耳朵都快磨出茧了。</p>
+
+  <pre><button class="copy">复制</button><code># data/tts/agent_tts.py —— 变声链（节选）
+# rate 必须保持 +0%：edge-tts 服务端对 rate="+10%" 与特定文本的组合会
+# 确定性返回全频带网格噪块；语速提升改由本地 rubberband 的 tempo 承担。
+await edge_tts.Communicate(text, VOICE, rate="+0%", pitch="+0Hz").save(mp3_path)
+# ...
+"-af", "highpass=f=80,lowpass=f=12000", "-ar", str(SR), "-ac", "1"
+"-af", f"rubberband=pitch={PITCH3:.5f}:tempo={TEMPO:.4f}:formant=shifted"</code></pre>
+
+  <p>调完之后我学着人家做了张声学信号图，上边是波形、下边是频谱，算是给这段声音留个”体检报告“：四个音色都是 44.1kHz、16bit 单声道，时长 1.16～2.04 秒，峰值控制在 0.79～0.92 之间不爆音，频谱重心约 1～1.5kHz，九成能量落在 5kHz 以内——通俗说就是”嗓子亮但不刺“。这些数字都是脚本量出来的，不是我拍脑袋写的。</p>
+
+  <div class="figs wide">
+    <figure><img src="assets/acoustic-signal.png" alt="叮咚鸡音色的波形与频谱图"><figcaption>「叮咚鸡」音色的波形（上）与频谱（下）：约 0.8 秒内四个音节，能量集中在 5kHz 以下</figcaption></figure>
+  </div>
+
+  <p>下面四个就是定稿音色，点一下就能听。请别笑，这是我反复调了最久的一段：</p>
+
+  <div class="sfx">
+    <div class="one"><b>叮咚鸡</b><span>1.36s · 44.1kHz/16bit · 峰值 0.92</span><audio controls preload="none" src="assets/sfx-dingdongji.wav"></audio></div>
+    <div class="one"><b>叮咚</b><span>1.16s · 44.1kHz/16bit · 峰值 0.90</span><audio controls preload="none" src="assets/sfx-dingdong.wav"></audio></div>
+    <div class="one"><b>大狗叫</b><span>1.33s · 44.1kHz/16bit · 峰值 0.92</span><audio controls preload="none" src="assets/sfx-dagoujiao.wav"></audio></div>
+    <div class="one"><b>楼上的下来搞盒蒜啦</b><span>2.04s · 44.1kHz/16bit · 峰值 0.79</span><audio controls preload="none" src="assets/sfx-loushang.wav"></audio></div>
+  </div>
+
+  <div class="box warn">
+    <span class="t">局限性：还不够”魔性“</span>
+    说实话，这版声音离原视频那种洗脑的”魔性“还差得远，融合比例、升调幅度都是我凭耳朵试出来的，没有声学理论支撑。但好歹够”听“了——不刺耳、不爆音、能认出来是那只鸡。以后若有余力，我想再学学共振峰和包络匹配，把这条链调得更像一点。
+  </div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section id="s03">
+  <h2><span class="n">03</span>让叮咚鸡也能对话，我做了这些工作</h2>
+
+  <p>会叫的鸡只是玩具，会接话的鸡才算桌宠。对话部分我没自己训任何东西，而是接了<b> OpenAI 兼容格式的 API</b>：设置页填接口地址、密钥、模型名就能用。我试过腾讯混元（<code class="inl">hunyuan-turbo</code>，也是默认值）、通义千问（<code class="inl">qwen3.8-max</code>）、DeepSeek（<code class="inl">deepseek-chat</code>）。密钥只存本机；没填时鸡退回写死的玩梗回复，不至于装死。</p>
+
+  <div class="figs">
+    <figure><img src="assets/pet-02-think.png" alt="叮咚鸡思考动作"><figcaption>动作 · 思考（等回复时）</figcaption></figure>
+    <figure><img src="assets/pet-06-nod.png" alt="叮咚鸡点头动作"><figcaption>动作 · 点头（朗读时）</figcaption></figure>
+  </div>
+
+  <p>对话之外还做了三件小事：一是<b>朗读开关</b>，可选”要不要把回复念出来“，念时走第 02 节那条音色链并做 SHA1 缓存（首合成约 7～9 秒、命中约 4～20 毫秒）；二是<b>联网搜索开关</b>，千问的搜索只走 Responses 协议的 <code class="inl">web_search</code>，我照文档接上了这条分支；三是<b>会话历史</b>，关掉再打开旧聊天还在，点一下接着聊。</p>
+
+  <p>朗读里最让我头疼的是<b>公式怎么念</b>。对话框支持用 KaTeX 渲染 LaTeX（0.16.11 连 20 个字体离线搬进项目），但屏幕上漂亮的 <code class="inl">\alpha</code> 念出来不能是”反斜杠 alpha“。于是我写了张约两百五十条命令的口述表：希腊字母念”左上右下斜杠加名字“，算子念中文（<code class="inl">\times</code> 念”乘“），排版命令静音，列表念”第几项“；Windows 路径也受保护，免得 <code class="inl">C:\Users</code> 被念碎。配 15 条单测盯着，公式切分器另配 22 条。</p>
+
+  <pre><button class="copy">复制</button><code>// out/main/pet-speech.js —— 口述表（节选）
+const NATURAL_CMDS = {
+  times: "乘", cdot: "点乘", div: "除以", approx: "约等于",
+  leq: "小于等于", int: "积分", sum: "求和", sqrt: "根号", /* …共约250条… */
+};
+// 希腊字母按「左上右下斜杠 + 名称」口述
+// 单测：角度是 \alpha 和 \beta  ->  角度是 左上右下斜杠alpha 和 左上右下斜杠beta</code></pre>
+
+  <div class="box info">
+    <span class="t">这一节的局限性</span>
+    对话是”半 Agent“：只会一问一答加联网搜索，不会替我操作电脑、不会拆任务；朗读音色只有一套定稿女声变调，不能换声线；公式口述表是我手工抄的常见命令，碰到表外的冷门命令只能照念名字。都是能力所限，先记在这里。
+  </div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section id="s04">
+  <h2><span class="n">04</span>踩坑与改进点</h2>
+
+  <p>写到这儿得说句实话：这是一份<b>小白的习作</b>。我不懂 Electron 进程模型是边报错边查的，纯靠”许愿“——把想要的结果描述给 WorkBuddy，让它替我试。与精通 harness 插件和逻辑的专家们相比，我这做法上不了台面。但靠着 WorkBuddy，一只鸡真站上了桌面，给枯燥的工作添了一点亮色，这份开心是真的。</p>
+
+  <p>坑挑三个最疼的：一是<b>别跑 <code class="inl">npm run build</code></b>，本仓库能跑的是 <code class="inl">out/</code> 里手工维护的代码，一构建反被旧骨架覆盖；二是<b>桌面快捷方式</b>，手写几版 .lnk 都被静默拒绝，用系统官方接口生成才成；三是<b>中文路径</b>，好些工具按 ANSI 读脚本，中文目录名一进去就乱码。</p>
+
+  <div class="box warn">
+    <span class="t">局限性清单（请务必先看这里）</span>
+    <b>① 仅有 Windows 版。</b>Mac 版没有做：仓库里附了一个 <code class="inl">启动叮咚鸡桌宠.command</code> 启动脚本，但想真跑起来，下载后得自己改——大致方向是把启动脚本里的路径分隔符与脚本宿主调用换成 macOS 的写法、给脚本加执行权限（<code class="inl">chmod +x</code>）、TTS 依赖的 Python 与 ffmpeg 需自行用 Homebrew 装齐，透明窗在 macOS 上的行为也可能要调。<br>
+    <b>② 手机版没有推出，短期内也不打算做。</b>一方面手机遥控内网电脑这件事本身可能不够安全，我不具备评估和保障它的能力；另一方面那相当于再写一个小 agent，工作量远超我这个习作的边界。<br>
+    <b>③ 其余已知不足：</b>声音不够魔性（见 02）、对话只是半 Agent（见 03）、3D 渲染愿望未遂、约 16kHz 处有一条能量很低的系统性哨音还没治。
+  </div>
+
+  <p>最后致谢：谢谢 <b>qwen3.8-max</b> 与 <b>hy4-flash</b> 两位模型朋友，陪我改代码、调声音、写文档；谢谢 <b>WorkBuddy</b>，让不会编程的人也能把愿望变成能跑的程序；也谢谢 B 站”叮咚鸡“原声的创作者（素材仅作个人习作使用）。代码 GPL-3.0 开源，素材请勿商用。若您看出哪里不对，恳请指正——这只是一次练习。</p>
+</section>
+
+<footer>
+  叮咚鸡桌宠 · 个人习作 · 仅供参考<br>
+  <a href="https://github.com/Robertlaw1983/dingdongChicken20261231">github.com/Robertlaw1983/dingdongChicken20261231</a> ·
+  下载与安装请看 <a href="download.html">docs/download.html</a><br>
+  代码 GPL-3.0 · 素材非商用 · Copyright (C) 2026 保镖哥
+</footer>
+
+</div>
+<script>
+document.querySelectorAll("pre .copy").forEach(b=>{
+  b.addEventListener("click",()=>{
+    const t=b.parentElement.querySelector("code").innerText;
+    navigator.clipboard.writeText(t).then(()=>{b.textContent="已复制";setTimeout(()=>b.textContent="复制",1500)});
+  });
+});
+</script>
+</body>
+</html>
